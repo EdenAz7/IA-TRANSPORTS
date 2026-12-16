@@ -209,7 +209,7 @@ legend { font-weight: 900; font-size: 15px; color: var(--sign); padding: 0; marg
 .form-status.error { color: #B3261E; }
 
 .steps-panel { position: sticky; top: calc(var(--header-h) + 20px); }
-.steps-panel img { border-radius: var(--radius-sign); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.steps-panel img { border-radius: var(--radius-sign); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
 .steps-panel h3 { margin: 24px 0 14px; font-size: 22px; }
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
