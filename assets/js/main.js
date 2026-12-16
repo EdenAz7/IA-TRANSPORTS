@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       try {
         await fetch(SCRIPT_URL, { method: "POST", body: new FormData(form) });
-        window.location.href = "merci.html";
+        window.location.href = "/merci.html";
       } catch (err) {
         console.error(err);
         status.className = "form-status error";
