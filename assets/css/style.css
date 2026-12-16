@@ -364,3 +364,38 @@ legend { font-weight: 900; font-size: 15px; color: var(--sign); padding: 0; marg
 .faq details p { margin-top: 10px; color: var(--muted); }
 @media (max-width: 640px) { .section-tight { padding: 28px 0; } }
 .section-tight > .container > h2 { margin-bottom: 16px; font-size: clamp(24px, 2.6vw, 32px); }
+
+/* ===================== Page merci (offres partenaires) ===================== */
+.merci-page { padding: 36px 0 20px; }
+.merci-wrap { max-width: 680px; display: grid; gap: 22px; }
+.merci-sign h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; }
+.merci-sign p { margin-top: 12px; }
+.offer[hidden], .offer-done[hidden], #selectra-question[hidden] { display: none; }
+.offer-kicker { text-align: center; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; font-size: 15px; margin-bottom: 12px; }
+.offer-kicker span { color: var(--cone); }
+.offer-card { background: var(--paper); border-radius: var(--radius-sign); overflow: hidden; border-top: 6px solid var(--cone); }
+.offer-head { background: var(--sign); color: #fff; padding: 20px 22px; }
+.offer-head-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.offer-head-top img { width: 132px; height: 32px; border-radius: 6px; }
+.offer-badge { background: #fff; color: var(--sign); font-size: 12px; font-weight: 900; padding: 6px 12px; border-radius: 20px; }
+.offer-head h2 { color: #fff; font-size: clamp(21px, 2.6vw, 26px); line-height: 1.2; }
+.offer-head h2 span { color: #FFC93C; }
+.offer-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.offer-tags span { background: rgba(255,255,255,.15); font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 16px; }
+.offer-note { background: #FFF4E0; color: #6B3D00; font-size: 14px; padding: 12px 22px; }
+.offer-body { padding: 16px 22px 20px; display: grid; gap: 12px; }
+.offer-body .checklist { margin: 0; }
+.offer-ask { display: flex; align-items: center; gap: 12px; background: var(--page); border-radius: var(--radius-field); padding: 10px 12px; font-weight: 800; font-size: 17px; }
+.offer-ask img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.offer-ask strong { color: var(--sign); border-bottom: 3px solid var(--cone); }
+.offer-yes { width: 100%; justify-content: center; font-size: 18px; min-height: 56px; }
+.offer-no { justify-self: center; background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+.offer-small { text-align: center; font-size: 12px; color: var(--muted); }
+.offer-legal { font-size: 11px; line-height: 1.45; color: var(--muted); }
+.offer-done { background: var(--paper); border-radius: var(--radius-sign); padding: 20px 22px; text-align: center; border-top: 6px solid #1B6E3A; }
+.offer-done strong { font-size: 18px; color: #1B6E3A; }
+.offer-done p { margin-top: 8px; }
+.promo-img { width: 100%; height: auto; border-radius: var(--radius-sign); }
+.promo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.promo-actions .btn { justify-content: center; }
+@media (max-width: 640px) { .promo-actions { grid-template-columns: 1fr; } }

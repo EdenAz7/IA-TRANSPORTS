@@ -88,19 +88,111 @@
     </div>
   </div>
 
-  <main class="thanks">
-    <div class="container" style="display:grid;place-items:center">
-      <div class="sign">
+  <main class="merci-page">
+    <div class="container merci-wrap" id="merci-zone">
+      <div class="sign merci-sign">
         <div class="sign-route">Demande reçue <svg viewBox="0 0 46 18" aria-hidden="true"><path d="M2 9h38M32 2l9 7-9 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Rappel sous 24 h</div>
-        <h1>Merci, votre demande est envoyée.</h1>
-        <p>Un conseiller IA TRANSPORTS vous contacte dans les plus brefs délais pour préparer votre devis.</p>
-        <div class="sign-actions">
-          <a class="btn btn-go" href="index.html">Retour à l'accueil</a>
-          <a class="btn btn-on-sign" href="services.html">Voir nos services</a>
-        </div>
+        <h1>Merci ! Votre demande a été envoyée.</h1>
+        <p>Un conseiller va vous contacter dans les plus brefs délais.</p>
       </div>
+
+      <!-- Offre partenaire Selectra -->
+      <section id="offre-selectra" class="offer">
+        <div id="selectra-question">
+          <p class="offer-kicker">Profitez de nos offres partenaires pour <span>économiser</span></p>
+          <div class="offer-card">
+            <div class="offer-head">
+              <div class="offer-head-top">
+                <img src="https://www.expertsdemenagement.com/images/selectra-logo.jpg" loading="lazy" alt="Selectra" width="132" height="32">
+                <span class="offer-badge">100 % GRATUIT</span>
+              </div>
+              <h2>On s'occupe aussi de vos contrats <span>d'énergie et d'internet</span></h2>
+              <div class="offer-tags"><span>⚡ Électricité</span><span>🔥 Gaz</span><span>📶 Internet</span><span>📱 Mobile</span></div>
+            </div>
+            <div class="offer-note"><strong>Pensez-y avant l'état des lieux :</strong> l'électricité doit souvent être ouverte avant votre arrivée.</div>
+            <div class="offer-body">
+              <ul class="checklist">
+                <li><strong>Un conseiller local dédié</strong>, joignable toute l'année</li>
+                <li><strong>Offres promotionnelles</strong> négociées, avec le fournisseur de votre choix</li>
+                <li><strong>100 % gratuit</strong> et sans engagement</li>
+              </ul>
+              <div class="offer-ask">
+                <img src="https://www.expertsdemenagement.com/images/conseillere.jpg" loading="lazy" alt="Conseillère au téléphone">
+                <span>Souhaitez-vous être rappelé <strong>gratuitement</strong> ?</span>
+              </div>
+              <button type="button" id="btn-selectra-oui" class="btn btn-go offer-yes">Oui, rappelez-moi</button>
+              <button type="button" id="btn-selectra-non" class="offer-no">Non merci</button>
+              <p class="offer-small">Selectra : depuis 2007 · 2 200 collaborateurs · 17 pays</p>
+              <p class="offer-legal">En cliquant sur « Oui », vous acceptez que vos coordonnées (nom, téléphone, e-mail et informations de déménagement) soient transmises à notre partenaire Selectra pour être rappelé au sujet de vos contrats d'énergie et de télécom.</p>
+            </div>
+          </div>
+        </div>
+        <div id="selectra-merci" class="offer-done" hidden>
+          <strong>C'est noté, merci !</strong>
+          <p>Un conseiller Selectra va vous rappeler gratuitement pour mettre en place vos contrats d'électricité, de gaz et d'internet.</p>
+          <p class="muted">Si possible, gardez sous la main la date de votre état des lieux et vos numéros de compteurs (électricité et gaz). Vous ne les avez pas ? Le conseiller vous aidera à les retrouver.</p>
+        </div>
+      </section>
+
+      <!-- Offre cartons -->
+      <section id="promo-cartons" class="offer" hidden>
+        <p class="offer-kicker">PROFITEZ DE NOTRE OFFRE EXCLUSIVE :</p>
+        <img class="promo-img" src="https://www.expertsdemenagement.com/images/packcarton.png" loading="lazy" alt="Promo Cartons">
+        <div class="promo-actions">
+          <button type="button" id="btn-yes-promo" class="btn btn-go">Oui, je veux la promo !</button>
+          <button type="button" id="btn-no-thanks" class="btn btn-line">Non merci</button>
+        </div>
+      </section>
     </div>
   </main>
+
+  <script>
+    (function () {
+      var LEAD_URL = "https://www.expertsdemenagement.com/index.php";
+      var email = "";
+      try { email = sessionStorage.getItem("ia_lead_email") || ""; } catch (e) {}
+      var $ = function (id) { return document.getElementById(id); };
+      var post = function (data) {
+        return fetch(LEAD_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) }).catch(function () {});
+      };
+      var showPromo = function () { $("promo-cartons").hidden = false; };
+
+      $("btn-selectra-oui").addEventListener("click", function () {
+        this.textContent = "Envoi en cours...";
+        this.disabled = true;
+        $("btn-selectra-non").disabled = true;
+        if (typeof gtag === "function") { gtag("event", "selectra_oui", { event_category: "Selectra" }); }
+        post({ action2: "selectra_rappel", email: email }).then(function () {
+          $("selectra-question").hidden = true;
+          $("selectra-merci").hidden = false;
+          showPromo();
+        });
+      });
+
+      $("btn-selectra-non").addEventListener("click", function () {
+        if (typeof gtag === "function") { gtag("event", "selectra_non", { event_category: "Selectra" }); }
+        $("offre-selectra").hidden = true;
+        showPromo();
+      });
+
+      $("btn-no-thanks").addEventListener("click", function () {
+        $("merci-zone").innerHTML = '<div class="sign merci-sign"><p>C\'est noté. Un conseiller déménagement vous contactera bientôt.</p></div>';
+      });
+
+      $("btn-yes-promo").addEventListener("click", function () {
+        this.textContent = "Envoi en cours...";
+        this.disabled = true;
+        $("btn-no-thanks").disabled = true;
+        var body = new URLSearchParams();
+        body.append("action2", "save_preferences");
+        body.append("email", email);
+        body.append("preferences[]", "Promo Cartons");
+        fetch(LEAD_URL, { method: "POST", mode: "no-cors", body: body }).catch(function () {}).then(function () {
+          window.location.href = "https://pack.demefute.com/";
+        });
+      });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="container">

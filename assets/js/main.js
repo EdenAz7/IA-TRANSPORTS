@@ -34,7 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const status = document.getElementById("message");
   const submitBtn = document.getElementById("submit-button");
 
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBDSiGYs7NqUAPRbUU-VjcnlqWBVTduqRJ36k8pHz82NFOJgMG3fvBfGNT2pKtEFnr/exec";
+  const LEAD_URL = "https://www.expertsdemenagement.com/index.php";
+  try {
+    const g = new URLSearchParams(location.search).get("gclid");
+    if (g) sessionStorage.setItem("gclid", g);
+  } catch (e) {}
+
+  const SCRIPT_URL ="https://script.google.com/macros/s/AKfycbyBDSiGYs7NqUAPRbUU-VjcnlqWBVTduqRJ36k8pHz82NFOJgMG3fvBfGNT2pKtEFnr/exec";
 
   if (form) {
     form.addEventListener("submit", async e => {
@@ -44,7 +50,49 @@ document.addEventListener("DOMContentLoaded", () => {
       status.textContent = "Envoi de votre demande…";
 
       try {
-        await fetch(SCRIPT_URL, { method: "POST", body: new FormData(form) });
+        const fd = new FormData(form);
+        const get = k => String(fd.get(k) || "").trim();
+        const dateIso = get("date");
+        const dateFr = dateIso ? dateIso.split("-").reverse().join("/") : "";
+        let gclid = "";
+        try {
+          gclid = new URLSearchParams(location.search).get("gclid") || sessionStorage.getItem("gclid") || "";
+        } catch (e2) {}
+
+        // Même envoi que le formulaire d'expertsdemenagement.com :
+        // base de leads, e-mail des leads et CRM (crm.expertdem.com + CRM IA Transports)
+        const lead = new URLSearchParams({
+          a: "submit",
+          src: "iatransports.com",
+          nom: get("Nom"),
+          prenom: get("Prenom"),
+          email: get("Email"),
+          tel: get("Telephone").replace(/[\s.\-]/g, ""),
+          departement_depart: get("Département chargement"),
+          departement_arrivee: get("Département livraison"),
+          cpville: "",
+          cpvilleArr: "",
+          adresse: get("Notes") ? "Message client : " + get("Notes") : "",
+          property_type: get("Type de Résidence"),
+          ascenseur: "",
+          volume: get("Volume"),
+          packs: get("Carton"),
+          date_choice: dateFr ? "Date spécifique" : "Flexible",
+          date_specifique: dateFr,
+          date_du: "",
+          date_au: "",
+          villelp: location.pathname,
+          terme: "IA Transports " + location.pathname,
+          website: "",
+          gclid: gclid
+        });
+
+        try { sessionStorage.setItem("ia_lead_email", get("Email")); } catch (e3) {}
+
+        await Promise.allSettled([
+          fetch(LEAD_URL, { method: "POST", mode: "no-cors", body: lead }),
+          fetch(SCRIPT_URL, { method: "POST", body: fd })
+        ]);
         window.location.href = "/merci.html";
       } catch (err) {
         console.error(err);
